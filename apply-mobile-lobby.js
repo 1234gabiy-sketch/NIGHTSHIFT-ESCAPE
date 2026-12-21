@@ -162,9 +162,6 @@ client += '\n' + landscapeClient;
 write('public/client.js', client);
 
 
-const htmlProbe = read('public/index.html');
-const lobbyPos = htmlProbe.indexOf('lobby-players');
-console.log('HTML_LOBBY_SNIP\\n' + htmlProbe.slice(Math.max(0, lobbyPos - 600), Math.min(htmlProbe.length, lobbyPos + 1100)));
 
 let html = read('public/index.html');
 html = replaceOnce(html,
