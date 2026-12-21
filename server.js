@@ -169,7 +169,7 @@ setInterval(() => {
         game.monster.z += dz / len * 4.2 * .1;
         if (dist(target, game.monster) < 1.7 && now - lastAttack > 2300) {
           target.alive = false; lastAttack = now;
-          io.emit('playerDown', target.id + ' foi apanhado.');
+          io.emit('playerDown', { id: target.id, name: target.name });
           if (!alive.some(p => p.id !== target.id)) finish('Ninguém escapou. A criatura venceu.');
         }
       }
