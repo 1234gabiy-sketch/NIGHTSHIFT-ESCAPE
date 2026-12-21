@@ -6,12 +6,12 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "prestart": "node unpack-source.js && node apply-client-hotfix.js",
+    "prestart": "node unpack-source.js && node apply-mobile-lobby.js",
     "dev": "node --watch server.js",
     "check": "node --check server.js && node --check public/client.js && node --check test/game.test.js",
-    "precheck": "node unpack-source.js && node apply-client-hotfix.js",
+    "precheck": "node unpack-source.js && node apply-mobile-lobby.js",
     "test": "node --test",
-    "pretest": "node unpack-source.js && node apply-client-hotfix.js"
+    "pretest": "node unpack-source.js && node apply-mobile-lobby.js"
   },
   "engines": {
     "node": ">=18.0.0"
