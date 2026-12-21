@@ -18,6 +18,8 @@ function patchFunction(source, functionStart, functionEnd, before, after, label)
 }
 
 let server = read('server.js');
+const playerProjectionPos = server.indexOf('players:');
+console.log('SERVER_STATE_PLAYER_PROJECTION\\n' + server.slice(Math.max(0, playerProjectionPos - 240), Math.min(server.length, playerProjectionPos + 850)));
 server = replaceOnce(server,
   '({ id, name, x, y, z, yaw, alive, role, color }) => ({ id, name, x, y, z, yaw, alive, role, color })',
   '({ id, name, x, y, z, yaw, alive, role, color, ready }) => ({ id, name, x, y, z, yaw, alive, role, color, ready: Boolean(ready) })',
