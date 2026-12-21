@@ -4,6 +4,28 @@ const path = require('node:path');
 
 const clientPath = path.join(__dirname, 'public', 'client.js');
 const source = fs.readFileSync(clientPath, 'utf8');
+const serverText = fs.readFileSync(path.join(__dirname, 'server.js'), 'utf8');
+const clientText = fs.readFileSync(clientPath, 'utf8');
+const htmlText = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
+const probes = [
+  ['server.enterLobby', serverText, 'function enterLobby'],
+  ['server.startRound', serverText, 'function startRound'],
+  ['server.voteHandler', serverText, "socket.on('vote'"],
+  ['server.disconnect', serverText, "socket.on('disconnect'"],
+  ['server.tick', serverText, 'const tick'],
+  ['client.onState', clientText, 'function onState'],
+  ['client.voteUI', clientText, 'function updateVoteUI'],
+  ['client.lobbyUI', clientText, 'function updateLobbyUI'],
+  ['client.voteHandler', clientText, "socket.on('voteSaved'"],
+  ['client.mobileSetup', clientText, "getElementById('mobile-use')"],
+  ['html.lobby', htmlText, 'id="lobby-screen"'],
+  ['html.mobile', htmlText, 'id="mobile-controls"']
+];
+for (const [label, body, anchor] of probes) {
+  const pos = body.indexOf(anchor);
+  if (pos >= 0) console.log('INSPECT ' + label + ' @' + pos + ' ' + body.slice(Math.max(0, pos - 100), Math.min(body.length, pos + 1100)));
+}
+
 const oldBlock = [
   "document.addEventListener('keydown', event => {",
   "    if (event.code === 'Enter' && document.activeElement === $('chat-input')) return;",
