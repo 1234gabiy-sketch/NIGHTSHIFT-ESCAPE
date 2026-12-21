@@ -43,8 +43,16 @@ server = replaceOnce(server, '      createPlayer(socket, username);',
 server = replaceOnce(server, "    socket.on('vote', payload => {",
   "    socket.on('ready', payload => {\n      const player = players.get(socket.id);\n      if (!player) return socket.emit('readyRejected', { message: 'Entra no servidor antes de marcar pronto.' });\n      if (game.phase !== 'lobby') return socket.emit('readyRejected', { message: 'O lobby já fechou. Aguarda pela próxima ronda.' });\n      const ready = typeof payload === 'boolean' ? payload : payload && payload.ready;\n      if (typeof ready !== 'boolean') return socket.emit('readyRejected', { message: 'Estado de pronto inválido.' });\n      player.ready = ready;\n      socket.emit('readySaved', { ready });\n      broadcastState();\n      maybeStartVote();\n    });\n\n    socket.on('vote', payload => {",
   'ready event handler');
-const disconnectPos = server.indexOf("socket.on('disconnect'");
-console.log('SERVER_DISCONNECT_SNIP\\n' + server.slice(disconnectPos, disconnectPos < 0 ? 0 : disconnectPos + 1600));
+const disconnectStart = server.indexOf("socket.on('disconnect'");
+const disconnectEnd = server.indexOf("\\n    });", disconnectStart);
+if (disconnectStart < 0 || disconnectEnd < 0) throw new Error('Could not locate disconnect handler');
+const disconnectBlock = server.slice(disconnectStart, disconnectEnd);
+server = server.slice(0, disconnectStart) + replaceOnce(
+  disconnectBlock,
+  '      else broadcastState();',
+  "      else { broadcastState(); if (game.phase === 'lobby') maybeStartVote(); }",
+  'recheck readiness after disconnect'
+) + server.slice(disconnectEnd);
 write('server.js', server);
 
 let client = read('public/client.js');
@@ -152,6 +160,11 @@ const landscapeClient = [
 ].join('\n');
 client += '\n' + landscapeClient;
 write('public/client.js', client);
+
+
+const htmlProbe = read('public/index.html');
+const lobbyPos = htmlProbe.indexOf('lobby-players');
+console.log('HTML_LOBBY_SNIP\\n' + htmlProbe.slice(Math.max(0, lobbyPos - 600), Math.min(htmlProbe.length, lobbyPos + 1100)));
 
 let html = read('public/index.html');
 html = replaceOnce(html,
