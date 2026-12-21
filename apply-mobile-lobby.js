@@ -18,12 +18,10 @@ function patchFunction(source, functionStart, functionEnd, before, after, label)
 }
 
 let server = read('server.js');
-const playerProjectionPos = server.indexOf('players:');
-console.log('SERVER_STATE_PLAYER_PROJECTION\\n' + server.slice(Math.max(0, playerProjectionPos - 240), Math.min(server.length, playerProjectionPos + 850)));
-server = replaceOnce(server,
-  '({ id, name, x, y, z, yaw, alive, role, color }) => ({ id, name, x, y, z, yaw, alive, role, color })',
-  '({ id, name, x, y, z, yaw, alive, role, color, ready }) => ({ id, name, x, y, z, yaw, alive, role, color, ready: Boolean(ready) })',
-  'ready in player snapshots');
+server = patchFunction(server, 'function snapshot()', 'function broadcastState()',
+  'players: [...players.values()].map(({ id, name, x, y, z, yaw, alive, role, color }) => ({ id, name, x, y, z, yaw, alive, role, color }))',
+  'players: [...players.values()].map(({ id, name, x, y, z, yaw, alive, role, color, ready }) => ({ id, name, x, y, z, yaw, alive, role, color, ready: Boolean(ready) }))',
+  'readiness in state snapshots');
 server = patchFunction(server, 'function enterLobby(', 'function startVote()',
   "player.alive = true; player.role = 'survivor'; player.objectives = 0;",
   "player.alive = true; player.role = 'survivor'; player.objectives = 0; player.ready = false;",
