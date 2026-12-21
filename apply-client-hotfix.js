@@ -4,11 +4,17 @@ const path = require('node:path');
 
 const clientPath = path.join(__dirname, 'public', 'client.js');
 const source = fs.readFileSync(clientPath, 'utf8');
-for (const relative of ['server.js', 'public/index.html', 'public/client.js', 'public/style.css']) {
-  const full = path.join(__dirname, relative);
-  const value = fs.readFileSync(full, 'utf8');
-  for (let offset = 0, index = 0; offset < value.length; offset += 3000, index += 1) {
-    console.log('SOURCE_DUMP ' + relative + ' ' + index + '/' + Math.ceil(value.length / 3000) + '\\n' + value.slice(offset, offset + 3000));
+const inspection = {
+  'server.js': ['function stateView', 'function enterLobby', "socket.on('ready'", "socket.on('vote'", "socket.on('disconnect'", 'setInterval('],
+  'public/index.html': ['id="lobby-screen"', 'id="vote-screen"', 'id="mobile-controls"', 'id="chat-box"', 'id="chat-toggle"'],
+  'public/client.js': ['function renderVote', 'function renderLobby', 'function updateState', "socket.on('state'", "socket.on('joined'", "socket.on('voteResult'"],
+  'public/style.css': ['#mobile-controls', '#joystick-zone', '.mobile-actions', '@media(max-width:720px)', '/* NIGHTSHIFT gameplay']
+};
+for (const [relative, anchors] of Object.entries(inspection)) {
+  const value = fs.readFileSync(path.join(__dirname, relative), 'utf8');
+  for (const anchor of anchors) {
+    const index = value.indexOf(anchor);
+    if (index >= 0) console.log('SOURCE_SNIP ' + relative + ' [' + anchor + ']\\n' + value.slice(Math.max(0, index - 220), Math.min(value.length, index + 900)));
   }
 }
 const oldBlock = [
