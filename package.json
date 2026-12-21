@@ -1,17 +1,24 @@
 {
   "name": "nightshift-escape",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "A 3D multiplayer parkour horror game built with Three.js, Express and Socket.IO.",
+  "description": "A 3D multiplayer horror and player-tag game built with Three.js, Express and Socket.IO.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "prestart": "node unpack-source.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check public/client.js"
+    "check": "node --check server.js && node --check public/client.js && node --check test/game.test.js",
+    "precheck": "node unpack-source.js",
+    "test": "node --test",
+    "pretest": "node unpack-source.js"
   },
   "engines": { "node": ">=18.0.0" },
   "dependencies": {
     "express": "^4.21.2",
     "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
   }
 }
