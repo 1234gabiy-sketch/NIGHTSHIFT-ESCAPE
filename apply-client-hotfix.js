@@ -8,7 +8,7 @@ const oldBlock = [
   "document.addEventListener('keydown', event => {",
   "    if (event.code === 'Enter' && document.activeElement === $('chat-input')) return;",
   "    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.code)) event.preventDefault();"
-].join('\\n');
+].join('\n');
 const newBlock = [
   "document.addEventListener('keydown', event => {",
   "    const target = event.target;",
@@ -16,7 +16,7 @@ const newBlock = [
   "      target instanceof HTMLTextAreaElement || target?.isContentEditable;",
   "    if (editingText) return;",
   "    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.code)) event.preventDefault();"
-].join('\\n');
+].join('\n');
 
 if (source.includes(newBlock)) {
   console.log('Client hotfix already applied.');
