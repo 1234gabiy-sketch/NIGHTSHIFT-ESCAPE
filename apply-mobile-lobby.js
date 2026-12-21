@@ -168,8 +168,8 @@ console.log('HTML_LOBBY_SNIP\\n' + htmlProbe.slice(Math.max(0, lobbyPos - 600), 
 
 let html = read('public/index.html');
 html = replaceOnce(html,
-  '      <div id="lobby-players" class="lobby-players"></div>',
-  '      <div id="lobby-players" class="lobby-players"></div>\n      <div class="lobby-ready-panel"><div class="lobby-ready-copy"><strong id="lobby-ready-count">0/0 PRONTOS</strong><small id="lobby-ready-hint">Todos os operadores têm de marcar PRONTO.</small></div><button id="lobby-ready" class="ready-button" type="button" disabled>ESTOU PRONTO</button></div>',
+  '<div id="lobby-players" class="lobby-players"></div>',
+  '<div id="lobby-players" class="lobby-players"></div><div class="lobby-ready-panel"><div class="lobby-ready-copy"><strong id="lobby-ready-count">0/0 PRONTOS</strong><small id="lobby-ready-hint">Todos os operadores têm de marcar PRONTO.</small></div><button id="lobby-ready" class="ready-button" type="button" disabled>ESTOU PRONTO</button></div>',
   'insert ready control');
 write('public/index.html', html);
 
