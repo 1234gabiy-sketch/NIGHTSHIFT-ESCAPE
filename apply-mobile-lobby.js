@@ -44,7 +44,7 @@ server = replaceOnce(server, "    socket.on('vote', payload => {",
   "    socket.on('ready', payload => {\n      const player = players.get(socket.id);\n      if (!player) return socket.emit('readyRejected', { message: 'Entra no servidor antes de marcar pronto.' });\n      if (game.phase !== 'lobby') return socket.emit('readyRejected', { message: 'O lobby já fechou. Aguarda pela próxima ronda.' });\n      const ready = typeof payload === 'boolean' ? payload : payload && payload.ready;\n      if (typeof ready !== 'boolean') return socket.emit('readyRejected', { message: 'Estado de pronto inválido.' });\n      player.ready = ready;\n      socket.emit('readySaved', { ready });\n      broadcastState();\n      maybeStartVote();\n    });\n\n    socket.on('vote', payload => {",
   'ready event handler');
 const disconnectStart = server.indexOf("socket.on('disconnect'");
-const disconnectEnd = server.indexOf("\\n    });", disconnectStart);
+const disconnectEnd = server.indexOf("\n    });", disconnectStart);
 if (disconnectStart < 0 || disconnectEnd < 0) throw new Error('Could not locate disconnect handler');
 const disconnectBlock = server.slice(disconnectStart, disconnectEnd);
 server = server.slice(0, disconnectStart) + replaceOnce(
