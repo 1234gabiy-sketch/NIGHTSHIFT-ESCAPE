@@ -7,6 +7,13 @@ const source = fs.readFileSync(clientPath, 'utf8');
 const serverText = fs.readFileSync(path.join(__dirname, 'server.js'), 'utf8');
 const clientText = fs.readFileSync(clientPath, 'utf8');
 const htmlText = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
+const testSource = fs.readFileSync(path.join(__dirname, 'test', 'game.test.js'), 'utf8');
+console.log('TEST_SOURCE_BEGIN\\n' + testSource + '\\nTEST_SOURCE_END');
+const styleText = fs.readFileSync(path.join(__dirname, 'public', 'style.css'), 'utf8');
+for (const selector of ['#mobile-controls', '#chat-box', '#chat-toggle', '.mobile-actions', '#joystick-zone', '#look-zone', '#vote-screen']) {
+  const pos = styleText.indexOf(selector);
+  if (pos >= 0) console.log('CSS_SELECTOR ' + selector + '\\n' + styleText.slice(pos, pos + 500));
+}
 const probes = [
   ['server.enterLobby', serverText, 'function enterLobby'],
   ['server.startRound', serverText, 'function startRound'],
