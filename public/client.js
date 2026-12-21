@@ -108,6 +108,6 @@ socket.on('joined',d=>{myId=d.id;toast('Ligado ao servidor como '+d.name);});
 socket.on('state',updateState);
 socket.on('world',d=>{if(d.players)syncPlayers(d.players);if(d.monster&&monster){monster.position.set(d.monster.x,0,d.monster.z);monster.visible=phase==='playing'&&d.monster.active;}if(typeof d.timeLeft==='number')$('timer').textContent=formatTime(d.timeLeft);});
 socket.on('notice',d=>toast(typeof d==='string'?d:d.text||''));
-socket.on('playerDown',d=>{if(d===myId){me.alive=false;$('down').classList.remove('hidden');document.exitPointerLock?.();}else toast(d);});
+socket.on('playerDown',d=>{if(d&&d.id===myId){me.alive=false;$('down').classList.remove('hidden');document.exitPointerLock?.();}else toast((d&&d.name?d.name:'Um operador')+' foi apanhado.');});
 socket.on('chat',chatLine);
 setup();
