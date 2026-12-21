@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07090d"><title>NIGHTSHIFT: ESCAPE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"><script src="/socket.io/socket.io.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="game"></canvas><div id="shade"></div>
+<section id="menu" class="screen">
+<div class="brand">NS<span>//</span>E <small>ONLINE HORROR</small></div>
+<div class="hero"><p>O TURNO DEVIA TER ACABADO.</p><h1>NIGHTSHIFT<span>: ESCAPE</span></h1><p class="desc">Encontra os objectos. Sobrevive à criatura. Escapa com a tua equipa.</p>
+<input id="name" maxlength="18" placeholder="Nome do operador"><button id="play">ENTRAR NO SERVIDOR ↗</button>
+<div class="features">3D MULTIPLAYER <i></i> PARKOUR <i></i> PC + MOBILE</div></div>
+<div class="corner">SECTOR 09 / ACESSO RESTRITO</div></section>
+<section id="vote" class="screen hidden"><header><div><p>INTERVALO DE SEGURANÇA</p><h2>VOTAÇÃO DO SERVIDOR</h2></div><b id="timerVote">22</b></header>
+<div class="votes"><article><h3>01 / MAPA</h3><div id="maps"></div></article><article><h3>02 / MODO</h3><div id="modes"></div></article></div><footer id="voteMsg">A tua votação altera o próximo turno.</footer></section>
+<section id="result" class="screen hidden"><p>RELATÓRIO DE TURNO</p><h2>TURNO TERMINADO</h2><div id="resultMsg"></div></section>
+<div id="hud" class="hidden"><header><strong>NS<span>//</span>E</strong><div><small>LOCAL</small><b id="mapName">SANATÓRIO 09</b></div><div><small>TURNO</small><b id="round">01</b></div><div><small>TEMPO</small><b id="timer">03:30</b></div><div><small>OPERADORES</small><b id="players">1</b></div></header>
+<div class="objective" id="objective">RECOLHE OS OBJECTOS E ENCONTRA A SAÍDA</div><div id="toast"></div><div id="down" class="hidden">FOSTE APANHADO</div>
+<div class="bottom"><span>STAMINA <i><em id="stamina"></em></i></span><small>WASD · SHIFT · SPACE · E · Q · F</small></div>
+<div id="mobile"><div id="stick">MOVE</div><div id="look"></div><div class="actions"><button id="jump">↑</button><button id="run">RUN</button><button id="use">E</button><button id="chatToggle">CHAT</button></div></div>
+<div id="chat"><div id="messages"></div><form id="chatForm"><input id="chatInput" maxlength="120" placeholder="Mensagem..."><button>↵</button></form></div></div>
+<div id="connect">A LIGAR AO SERVIDOR...</div>
+<script type="module" src="/client.js"></script></body></html>
